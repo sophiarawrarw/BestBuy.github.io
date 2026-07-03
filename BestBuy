@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BestBuy - Food Rescue App</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7f5;
+color:#333;
+}
+
+header{
+background:#2e7d32;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header h1{
+font-size:3rem;
+}
+
+header p{
+font-size:1.2rem;
+margin-top:10px;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h2{
+color:#2e7d32;
+margin-bottom:10px;
+}
+
+.instructions ol{
+margin-left:20px;
+line-height:2;
+font-size:1.1rem;
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.food-item{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.food-item h3{
+font-size:1.6rem;
+margin-bottom:10px;
+}
+
+.food-item p{
+margin:8px 0;
+font-size:1.1rem;
+}
+
+button{
+background:#4caf50;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+font-size:1.1rem;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#388e3c;
+}
+
+.accessibility{
+text-align:center;
+margin-top:20px;
+}
+
+.accessibility button{
+background:#1565c0;
+margin:5px;
+}
+
+footer{
+background:#2e7d32;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+.status{
+font-weight:bold;
+color:green;
+}
+
+.search-box{
+margin-top:20px;
+text-align:center;
+}
+
+.search-box input{
+width:90%;
+max-width:500px;
+padding:15px;
+font-size:1.1rem;
+border:2px solid #ddd;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🥬 BestBuy</h1>
+<p>Save Food • Save Money • Save the Planet</p>
+</header>
+
+<div class="container">
+
+<div class="card instructions">
+<h2>📖 How To Use</h2>
+
+<ol>
+<li>Browse available food items.</li>
+<li>Select the item you want.</li>
+<li>Tap "Reserve".</li>
+<li>Visit the store before collection time.</li>
+<li>Enjoy rescued food and reduce waste.</li>
+</ol>
+
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="🔍 Search store or food...">
+</div>
+
+<div class="food-grid" id="foodList">
+
+<div class="food-item">
+<h3>🍞 Bread Bundle</h3>
+<p><strong>Store:</strong> FairPrice</p>
+<p>Quantity: 15 Packs</p>
+<p>Collection: 7 PM - 9 PM</p>
+<p class="status">Available Now</p>
+<button onclick="reserveFood('Bread Bundle')">Reserve</button>
+</div>
+
+<div class="food-item">
+<h3>🍎 Fruit Pack</h3>
+<p><strong>Store:</strong> Sheng Siong</p>
+<p>Quantity: 8 Packs</p>
+<p>Collection: 6 PM - 8 PM</p>
+<p class="status">Available Now</p>
+<button onclick="reserveFood('Fruit Pack')">Reserve</button>
+</div>
+
+<div class="food-item">
+<h3>🥦 Vegetable Bundle</h3>
+<p><strong>Store:</strong> Giant</p>
+<p>Quantity: 12 Bundles</p>
+<p>Collection: 5 PM - 8 PM</p>
+<p class="status">Available Now</p>
+<button onclick="reserveFood('Vegetable Bundle')">Reserve</button>
+</div>
+
+<div class="food-item">
+<h3>🥛 Dairy Package</h3>
+<p><strong>Store:</strong> Cold Storage</p>
+<p>Quantity: 6 Packs</p>
+<p>Collection: 7 PM - 10 PM</p>
+<p class="status">Available Now</p>
+<button onclick="reserveFood('Dairy Package')">Reserve</button>
+</div>
+
+</div>
+
+<div class="accessibility">
+<button onclick="increaseFont()">🔍 Bigger Text</button>
+<button onclick="decreaseFont()">🔎 Smaller Text</button>
+<button onclick="speakInstructions()">🎤 Read Instructions</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 BestBuy | Fighting Food Waste Together ♻️</p>
+</footer>
+
+<script>
+
+function reserveFood(item){
+alert(
+"✅ Reservation Successful!\n\n" +
+"You have reserved:\n" +
+item +
+"\n\nPlease collect it from the store during collection hours."
+);
+}
+
+let currentFont = 16;
+
+function increaseFont(){
+currentFont += 2;
+document.body.style.fontSize = currentFont + "px";
+}
+
+function decreaseFont(){
+if(currentFont > 12){
+currentFont -= 2;
+document.body.style.fontSize = currentFont + "px";
+}
+}
+
+function speakInstructions(){
+
+const message =
